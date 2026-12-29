@@ -14,14 +14,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SALE FIGURE - Hotel Sales Management",
+  title: "Hotel Vaibhav - Hotel Sales Management",
   description: "Hotel Sales Management System",
-  applicationName: "SALE FIGURE",
+  applicationName: "Hotel Vaibhav",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "SALE FIGURE",
+    title: "Hotel Vaibhav",
   },
   icons: {
     icon: [

@@ -138,13 +138,19 @@ export default function UserManagementPage() {
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="flex items-center justify-between bg-red-700 px-6 py-5 shadow-lg">
+      <header className="relative flex items-center justify-between bg-red-700 px-6 py-5 shadow-lg">
         <div>
           <h1 className="text-2xl font-extrabold tracking-wider text-white">
-            SALE FIGURE
+            HOTEL VAIBHAV
           </h1>
           <p className="text-xs text-red-100">USER MANAGEMENT</p>
         </div>
+
+        <img
+          src="/hotel-vaibhav-logo.png"
+          alt="Hotel Vaibhav Bhagalpur"
+          className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full object-contain shadow-md"
+        />
 
         <button
           onClick={() => router.push("/dashboard")}
@@ -245,7 +251,7 @@ export default function UserManagementPage() {
         </form>
 
         <footer className="mt-8 text-center text-xs text-slate-400">
-          SALE FIGURE © 2026 | Hotel Management System
+          HOTEL VAIBHAV © 2026 | Hotel Management System
         </footer>
       </section>
     </main>

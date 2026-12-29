@@ -318,13 +318,19 @@ export default function RoomSalePage() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
 
-      <header className="flex items-center justify-between bg-red-700 px-6 py-5 shadow-lg">
+      <header className="relative flex items-center justify-between bg-red-700 px-6 py-5 shadow-lg">
         <div>
           <h1 className="text-2xl font-extrabold text-white">
-            SALE FIGURE
+            HOTEL VAIBHAV
           </h1>
           <p className="text-xs text-red-100">ROOM SALE ENTRY</p>
         </div>
+
+        <img
+          src="/hotel-vaibhav-logo.png"
+          alt="Hotel Vaibhav Bhagalpur"
+          className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full object-contain shadow-md"
+        />
 
         <button
           type="button"

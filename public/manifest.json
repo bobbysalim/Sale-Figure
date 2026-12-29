@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "SALE FIGURE - Hotel Sales Management",
-  "short_name": "SALE FIGURE",
-  "description": "Hotel Sales Management System",
+  "name": "Hotel Vaibhav - Hotel Sales Management",
+  "short_name": "Hotel Vaibhav",
+  "description": "Hotel Vaibhav Sales & Accounts Management System",
   "start_url": "/login",
   "scope": "/",
   "display": "standalone",
@@ -10,8 +10,23 @@
   "background_color": "#f8fafc",
   "theme_color": "#b91c1c",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

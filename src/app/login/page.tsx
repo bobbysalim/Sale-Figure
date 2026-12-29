@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -51,11 +51,13 @@ export default function LoginPage() {
     <main className="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-2xl font-bold text-white">
-            SF
-          </div>
+          <img
+            src="/hotel-vaibhav-logo.png"
+            alt="Hotel Vaibhav Bhagalpur"
+            className="mx-auto h-28 w-28 rounded-full object-contain shadow-lg"
+          />
           <h1 className="mt-5 text-3xl font-bold tracking-wider text-white">
-            SALE FIGURE
+            HOTEL VAIBHAV
           </h1>
           <p className="mt-2 text-sm text-slate-400">
             Hotel Sales & Accounts Management
@@ -126,12 +128,12 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-7 text-center text-xs text-slate-500">
-            Secure Access • SALE FIGURE
+            Secure Access • HOTEL VAIBHAV
           </p>
         </div>
 
         <p className="mt-6 text-center text-xs text-slate-500">
-          © 2026 SALE FIGURE. All Rights Reserved.
+          © 2026 HOTEL VAIBHAV. All Rights Reserved.
         </p>
       </div>
     </main>
