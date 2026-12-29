@@ -722,12 +722,6 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <img
-          src="/hotel-vaibhav-logo.png"
-          alt="Hotel Vaibhav Bhagalpur"
-          className="absolute left-1/2 top-1/2 h-10 w-10 md:h-14 md:w-14 -translate-x-1/2 -translate-y-1/2 rounded-full object-contain shadow-md"
-        />
-
         <button
           onClick={logout}
           className="rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-red-700 shadow hover:bg-red-50"
@@ -1325,6 +1319,7 @@ export default function DashboardPage() {
     </main>
   );
 }
+
 
 
 
