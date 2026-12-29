@@ -347,7 +347,7 @@ export default function RestaurantSalePage() {
               Restaurant Sale Entry
             </h1>
             <p className="mt-1 text-sm text-gray-500">
-              Hotel Vaibhav â€“ Restaurant Sales
+              Hotel Vaibhav \u2013 Restaurant Sales
             </p>
           </div>
 
@@ -642,5 +642,6 @@ export default function RestaurantSalePage() {
     </main>
   );
 }
+
 
 
