@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
@@ -651,21 +651,21 @@ export default function DashboardPage() {
     {
       name: "Room Sale",
       description: "Manage room billing and payments",
-      icon: "🛏️",
+      icon: "ðŸ›ï¸",
       active: canEnter,
       path: "/room-sale",
     },
     {
       name: "Restaurant Sale",
       description: "Manage restaurant and outlet sales",
-      icon: "🍽️",
+      icon: "ðŸ½ï¸",
       active: canEnter,
       path: "/restaurant-sale",
     },
     {
       name: "Banquet Sale",
       description: "Manage banquet and event billing",
-      icon: "🎉",
+      icon: "ðŸŽ‰",
       active: canEnter,
       path: "/banquet-sale",
     },
@@ -673,14 +673,14 @@ export default function DashboardPage() {
       
   name: "Reports",
   description: "View sales and payment reports",
-  icon: "📊",
+  icon: "ðŸ“Š",
   active: canView,
   path: "/reports",
 },
     {
       name: "Dues Received",
       description: "Manage outstanding payments",
-      icon: "💰",
+      icon: "ðŸ’°",
       active: canEnter && canView,
       path: "/dues-received",
     },
@@ -725,7 +725,7 @@ export default function DashboardPage() {
         <img
           src="/hotel-vaibhav-logo.png"
           alt="Hotel Vaibhav Bhagalpur"
-          className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full object-contain shadow-md"
+          className="absolute left-1/2 top-1/2 h-10 w-10 md:h-14 md:w-14 -translate-x-1/2 -translate-y-1/2 rounded-full object-contain shadow-md"
         />
 
         <button
@@ -788,7 +788,7 @@ export default function DashboardPage() {
                         {item.title}
                       </span>
                       <span className="mt-2 block break-words text-base font-extrabold text-slate-900 sm:text-lg">
-                        ₹{money(item.amount)}
+                        â‚¹{money(item.amount)}
                       </span>
                     </button>
                   ))}
@@ -828,10 +828,10 @@ export default function DashboardPage() {
                       {card.title}
                     </span>
                     <span className="mt-3 text-xl font-extrabold">
-                      ₹{money(card.total)}
+                      â‚¹{money(card.total)}
                     </span>
                     <span className="mt-4 text-xs text-white/80">
-                      View Details →
+                      View Details â†’
                     </span>
                   </div>
 
@@ -845,7 +845,7 @@ export default function DashboardPage() {
                           {mode.label}
                         </span>
                         <span className="font-bold text-slate-800">
-                          ₹{money(getModeTotal(card.from, card.to, mode.key))}
+                          â‚¹{money(getModeTotal(card.from, card.to, mode.key))}
                         </span>
                       </div>
                     ))}
@@ -889,7 +889,7 @@ export default function DashboardPage() {
               </p>
 
               <p className="mt-5 text-xs font-semibold text-red-600">
-                {item.active ? "Open Module →" : "Coming Soon"}
+                {item.active ? "Open Module â†’" : "Coming Soon"}
               </p>
             </button>
           ))}
@@ -900,7 +900,7 @@ export default function DashboardPage() {
               className="rounded-xl border border-red-200 bg-white p-7 text-left shadow-sm transition hover:-translate-y-1 hover:border-red-500 hover:shadow-lg"
             >
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-red-100 text-2xl">
-                👥
+                ðŸ‘¥
               </div>
 
               <h3 className="text-lg font-bold text-red-800">
@@ -912,14 +912,14 @@ export default function DashboardPage() {
               </p>
 
               <p className="mt-5 text-sm font-bold text-red-600">
-                Open User Management →
+                Open User Management â†’
               </p>
             </button>
           )}
         </div>
 
         <footer className="mt-12 border-t border-slate-200 pt-5 text-center text-xs text-slate-400">
-          HOTEL VAIBHAV © 2026 | Hotel Management System
+          HOTEL VAIBHAV Â© 2026 | Hotel Management System
         </footer>
       </section>
 
@@ -939,7 +939,7 @@ export default function DashboardPage() {
                 onClick={() => setDrill(null)}
                 className="rounded bg-white/20 px-3 py-1 font-bold hover:bg-white/30"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -972,7 +972,7 @@ export default function DashboardPage() {
                                 {getMonthName(item.month)}
                               </td>
                               <td className="border p-3 text-right font-bold">
-                                ₹{money(item.total)}
+                                â‚¹{money(item.total)}
                               </td>
                               <td className="border p-3 text-center">
                                 <button
@@ -986,7 +986,7 @@ export default function DashboardPage() {
                                   }
                                   className="font-bold text-red-700 underline"
                                 >
-                                  View →
+                                  View â†’
                                 </button>
                               </td>
                             </tr>
@@ -1025,7 +1025,7 @@ export default function DashboardPage() {
                                 {displayDate(item.date)}
                               </td>
                               <td className="border p-3 text-right font-bold">
-                                ₹{money(item.total)}
+                                â‚¹{money(item.total)}
                               </td>
                               <td className="border p-3 text-center">
                                 <button
@@ -1038,7 +1038,7 @@ export default function DashboardPage() {
                                   }
                                   className="font-bold text-red-700 underline"
                                 >
-                                  View →
+                                  View â†’
                                 </button>
                               </td>
                             </tr>
@@ -1102,10 +1102,10 @@ export default function DashboardPage() {
                                       }
                                       className="font-bold text-red-700 underline decoration-dotted underline-offset-4"
                                     >
-                                      ₹{money(item.amount)}
+                                      â‚¹{money(item.amount)}
                                     </button>
                                   ) : (
-                                    <span className="text-slate-300">—</span>
+                                    <span className="text-slate-300">â€”</span>
                                   )}
                                 </td>
                               ))}
@@ -1148,19 +1148,19 @@ export default function DashboardPage() {
                                 {displayDate(item.sale.sale_date)}
                               </td>
                               <td className="border p-3">
-                                {item.sale.bill_no || "—"}
+                                {item.sale.bill_no || "â€”"}
                               </td>
                               <td className="border p-3">
-                                {item.sale.guest || item.sale.company || "—"}
+                                {item.sale.guest || item.sale.company || "â€”"}
                               </td>
                               <td className="border p-3 text-right">
-                                ₹{money(item.sale.gst)}
+                                â‚¹{money(item.sale.gst)}
                               </td>
                               <td className="border p-3 text-right">
-                                ₹{money(item.sale.total)}
+                                â‚¹{money(item.sale.total)}
                               </td>
                               <td className="border p-3 text-right font-bold">
-                                ₹{money(item.amount)}
+                                â‚¹{money(item.amount)}
                               </td>
                             </tr>
                           ))}
@@ -1199,10 +1199,10 @@ export default function DashboardPage() {
                               <td className="border p-3">
                                 {item.sale?.sale_date
                                   ? displayDate(item.sale.sale_date)
-                                  : "—"}
+                                  : "â€”"}
                               </td>
                               <td className="border p-3">
-                                {item.sale?.bill_no || "—"}
+                                {item.sale?.bill_no || "â€”"}
                               </td>
                               <td className="border p-3">
                                 {item.detail.room_bill_no}
@@ -1211,7 +1211,7 @@ export default function DashboardPage() {
                                 {item.detail.room_no}
                               </td>
                               <td className="border p-3 text-right font-bold">
-                                ₹{money(Number(item.detail.amount || 0))}
+                                â‚¹{money(Number(item.detail.amount || 0))}
                               </td>
                             </tr>
                           ))}
@@ -1249,7 +1249,7 @@ export default function DashboardPage() {
                 onClick={() => setDuesDrill(null)}
                 className="rounded bg-white/20 px-3 py-1 font-bold"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -1280,7 +1280,7 @@ export default function DashboardPage() {
                           <td className="border p-3">{bill?.bill_no || "-"}</td>
                           <td className="border p-3">{bill?.company || bill?.guest || receipt.guest_name || "-"}</td>
                           <td className="border p-3">{bill?.outlet || "-"}</td>
-                          <td className="border p-3 text-right font-bold">₹{money(Number(receipt.amount || 0))}</td>
+                          <td className="border p-3 text-right font-bold">â‚¹{money(Number(receipt.amount || 0))}</td>
                           <td className="border p-3">{String(receipt.payment_mode || "").toUpperCase()}</td>
                         </tr>
                       );
@@ -1294,9 +1294,9 @@ export default function DashboardPage() {
                           <td className="border p-3">{bill.bill_no || "-"}</td>
                           <td className="border p-3">{bill.company || bill.guest || "-"}</td>
                           <td className="border p-3">{bill.outlet}</td>
-                          <td className="border p-3 text-right">₹{money(bill.originalDues)}</td>
-                          <td className="border p-3 text-right">₹{money(bill.received)}</td>
-                          <td className="border p-3 text-right font-bold text-red-700">₹{money(bill.pending)}</td>
+                          <td className="border p-3 text-right">â‚¹{money(bill.originalDues)}</td>
+                          <td className="border p-3 text-right">â‚¹{money(bill.received)}</td>
+                          <td className="border p-3 text-right font-bold text-red-700">â‚¹{money(bill.pending)}</td>
                         </tr>
                       ))
                   )}
@@ -1325,6 +1325,7 @@ export default function DashboardPage() {
     </main>
   );
 }
+
 
 
 
