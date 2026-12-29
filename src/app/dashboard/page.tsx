@@ -651,21 +651,21 @@ export default function DashboardPage() {
     {
       name: "Room Sale",
       description: "Manage room billing and payments",
-      icon: "ðŸ›ï¸",
+      icon: "\u{1F6CF}\uFE0F",
       active: canEnter,
       path: "/room-sale",
     },
     {
       name: "Restaurant Sale",
       description: "Manage restaurant and outlet sales",
-      icon: "ðŸ½ï¸",
+      icon: "\u{1F37D}\uFE0F",
       active: canEnter,
       path: "/restaurant-sale",
     },
     {
       name: "Banquet Sale",
       description: "Manage banquet and event billing",
-      icon: "ðŸŽ‰",
+      icon: "\u{1F389}",
       active: canEnter,
       path: "/banquet-sale",
     },
@@ -673,14 +673,14 @@ export default function DashboardPage() {
       
   name: "Reports",
   description: "View sales and payment reports",
-  icon: "ðŸ“Š",
+  icon: "\u{1F4CA}",
   active: canView,
   path: "/reports",
 },
     {
       name: "Dues Received",
       description: "Manage outstanding payments",
-      icon: "ðŸ’°",
+      icon: "\u{1F4B0}",
       active: canEnter && canView,
       path: "/dues-received",
     },
@@ -1325,6 +1325,7 @@ export default function DashboardPage() {
     </main>
   );
 }
+
 
 
 
