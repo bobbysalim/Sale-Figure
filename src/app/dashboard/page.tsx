@@ -900,7 +900,7 @@ export default function DashboardPage() {
               className="rounded-xl border border-red-200 bg-white p-7 text-left shadow-sm transition hover:-translate-y-1 hover:border-red-500 hover:shadow-lg"
             >
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-red-100 text-2xl">
-                ðŸ‘¥
+                {String.fromCodePoint(0x1F465)}
               </div>
 
               <h3 className="text-lg font-bold text-red-800">
