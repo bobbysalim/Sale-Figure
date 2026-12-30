@@ -5,7 +5,6 @@ import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
 type RoomPost = {
-  room_bill_no: string;
   room_no: string;
   amount: string;
 };
@@ -15,31 +14,6 @@ const outlets = ["Zaika", "Sky Lounge", "Parcel", "Room Service"];
 const money = (value: number) =>
   Number(value || 0).toFixed(2);
 
-function incrementBillNo(value: string): string {
-  const match = value.trim().match(/^(.*?)(\d+)$/);
-
-  if (!match) return value.trim() + "1";
-
-  const prefix = match[1];
-  const digits = match[2].split("");
-  let carry = true;
-
-  for (let i = digits.length - 1; i >= 0 && carry; i--) {
-    const digit = Number(digits[i]);
-
-    if (digit === 9) {
-      digits[i] = "0";
-    } else {
-      digits[i] = String(digit + 1);
-      carry = false;
-    }
-  }
-
-  if (carry) digits.unshift("1");
-
-  return prefix + digits.join("");
-}
-
 export default function RestaurantSalePage() {
   const router = useRouter();
 
@@ -48,7 +22,6 @@ export default function RestaurantSalePage() {
   const [message, setMessage] = useState("");
 
   const [saleDate, setSaleDate] = useState("");
-  const [billNo, setBillNo] = useState("1");
   const [outlet, setOutlet] = useState("Zaika");
   const [serviceRoomNo, setServiceRoomNo] = useState("");
 
@@ -62,7 +35,6 @@ export default function RestaurantSalePage() {
   const [nc, setNc] = useState("");
 
   const [roomPosts, setRoomPosts] = useState<RoomPost[]>([]);
-  const [roomBillNo, setRoomBillNo] = useState("");
   const [roomNo, setRoomNo] = useState("");
   const [roomPostAmount, setRoomPostAmount] = useState("");
 
@@ -124,18 +96,7 @@ export default function RestaurantSalePage() {
 
       setSaleDate(localDate);
 
-      const { data } = await supabase
-        .from("restaurant_sales")
-        .select("bill_no")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (data?.bill_no) {
-        setBillNo(incrementBillNo(data.bill_no));
-      }
-
-      setPageLoading(false);
+setPageLoading(false);
     }
 
     loadInitialData();
@@ -152,8 +113,8 @@ export default function RestaurantSalePage() {
       return;
     }
 
-    if (!roomBillNo.trim() || !roomNo.trim() || amount <= 0) {
-      setMessage("Room Bill No, Room No aur Amount fill kijiye.");
+    if (!roomNo.trim() || amount <= 0) {
+      setMessage("Room No aur Amount fill kijiye.");
       return;
     }
 
@@ -165,13 +126,11 @@ export default function RestaurantSalePage() {
     setRoomPosts((previous) => [
       ...previous,
       {
-        room_bill_no: roomBillNo.trim(),
         room_no: roomNo.trim(),
         amount: money(amount),
       },
     ]);
 
-    setRoomBillNo("");
     setRoomNo("");
     setRoomPostAmount("");
   }
@@ -185,8 +144,8 @@ export default function RestaurantSalePage() {
   async function saveSale() {
     setMessage("");
 
-    if (!saleDate || !outlet || !billNo.trim()) {
-      setMessage("Date, Outlet aur Bill No zaroori hain.");
+    if (!saleDate || !outlet) {
+      setMessage("Date aur Outlet zaroori hain.");
       return;
     }
 
@@ -238,7 +197,6 @@ export default function RestaurantSalePage() {
       const { data: sale, error: saleError } = await supabase
         .from("restaurant_sales")
         .insert({
-          bill_no: billNo.trim(),
           sale_date: saleDate,
           outlet,
           room_no: outlet === "Room Service" ? serviceRoomNo.trim() : null,
@@ -276,7 +234,6 @@ export default function RestaurantSalePage() {
       if (roomPosts.length > 0) {
         const roomPostRows = roomPosts.map((item) => ({
           restaurant_sale_id: sale.id,
-          room_bill_no: item.room_bill_no,
           room_no: item.room_no,
           amount: number(item.amount),
         }));
@@ -349,7 +306,6 @@ export default function RestaurantSalePage() {
 
       setMessage("Restaurant Sale successfully save ho gayi.");
 
-      setBillNo(incrementBillNo(billNo));
       setBillAmount("");
       setCash("");
       setCard("");
@@ -359,8 +315,7 @@ export default function RestaurantSalePage() {
       setRoomPost("");
       setNc("");
       setRoomPosts([]);
-      setRoomBillNo("");
-      setRoomNo("");
+        setRoomNo("");
       setRoomPostAmount("");
 
     } catch (error: unknown) {
@@ -557,19 +512,8 @@ export default function RestaurantSalePage() {
 
                 {roomPostTotal + 0.001 < number(roomPost) && (
                   <>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-
-                      <div>
-                        <label className={labelClass}>Room Bill No</label>
-                        <input
-                          value={roomBillNo}
-                          onChange={(e) => setRoomBillNo(e.target.value)}
-                          className={inputClass}
-                          placeholder="Bill No"
-                        />
-                      </div>
-
-                      <div>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+<div>
                         <label className={labelClass}>Room No</label>
                         <input
                           value={roomNo}
@@ -606,10 +550,9 @@ export default function RestaurantSalePage() {
 
                 {roomPosts.length > 0 && (
                   <div className="mt-4 overflow-x-auto rounded-lg border border-gray-200 bg-white">
-                    <table className="w-full min-w-[500px] text-left text-sm">
+                    <table className="w-full min-w-[350px] text-left text-sm">
                       <thead className="bg-gray-100">
                         <tr>
-                          <th className="p-3">Bill No</th>
                           <th className="p-3">Room No</th>
                           <th className="p-3 text-right">Amount</th>
                           <th className="p-3 text-center">Action</th>
@@ -619,7 +562,6 @@ export default function RestaurantSalePage() {
                       <tbody>
                         {roomPosts.map((item, index) => (
                           <tr key={index} className="border-t">
-                            <td className="p-3">{item.room_bill_no}</td>
                             <td className="p-3">{item.room_no}</td>
                             <td className="p-3 text-right">
                               Rs.{money(number(item.amount))}
@@ -711,6 +653,7 @@ export default function RestaurantSalePage() {
     </main>
   );
 }
+
 
 
 
