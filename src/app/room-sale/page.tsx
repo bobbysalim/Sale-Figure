@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -405,7 +405,7 @@ export default function RoomSalePage() {
               <label className="mb-2 block text-sm font-semibold">No. Of Days</label>
               <input
                 type="number"
-                min="1"
+                min={Number(roomRent || 0) > 0 ? 1 : 0}
                 step="1"
                 required={Number(roomRent || 0) > 0}                value={noOfDays}
                 onChange={(e) => setNoOfDays(e.target.value)}
@@ -459,27 +459,27 @@ export default function RoomSalePage() {
 
               <div className="flex justify-between">
                 <span>Room Rent GST (5%)</span>
-                <strong>₹ {rentGst.toFixed(2)}</strong>
+                <strong>â‚¹ {rentGst.toFixed(2)}</strong>
               </div>
 
               <div className="flex justify-between">
                 <span>Food GST (5%)</span>
-                <strong>₹ {foodGst.toFixed(2)}</strong>
+                <strong>â‚¹ {foodGst.toFixed(2)}</strong>
               </div>
 
               <div className="flex justify-between">
                 <span>Laundry GST (18%)</span>
-                <strong>₹ {laundryGst.toFixed(2)}</strong>
+                <strong>â‚¹ {laundryGst.toFixed(2)}</strong>
               </div>
 
               <div className="flex justify-between border-t border-red-200 pt-3">
                 <span className="font-bold">Total GST</span>
-                <strong>₹ {gst.toFixed(2)}</strong>
+                <strong>â‚¹ {gst.toFixed(2)}</strong>
               </div>
 
               <div className="flex justify-between rounded-lg bg-red-700 p-4 text-lg font-extrabold text-white">
                 <span>Total Bill</span>
-                <span>₹ {totalBill.toFixed(2)}</span>
+                <span>â‚¹ {totalBill.toFixed(2)}</span>
               </div>
 
             </div>
@@ -516,13 +516,13 @@ export default function RoomSalePage() {
 
               <div className="flex justify-between">
                 <span>Payment Total</span>
-                <strong>₹ {paymentTotal.toFixed(2)}</strong>
+                <strong>â‚¹ {paymentTotal.toFixed(2)}</strong>
               </div>
 
               <div className="flex justify-between text-lg font-bold">
                 <span>Balance</span>
                 <strong className={balance === 0 ? "text-green-700" : "text-red-700"}>
-                  ₹ {balance.toFixed(2)}
+                  â‚¹ {balance.toFixed(2)}
                 </strong>
               </div>
 
@@ -558,6 +558,7 @@ export default function RoomSalePage() {
     </main>
   );
 }
+
 
 
 
