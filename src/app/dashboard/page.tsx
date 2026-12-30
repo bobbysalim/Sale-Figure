@@ -142,6 +142,7 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
 
   const [today, setToday] = useState("");
+  const [saleDate, setSaleDate] = useState("");
   const [sales, setSales] = useState<Sale[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [duesReceived, setDuesReceived] = useState<any[]>([]);
@@ -155,8 +156,8 @@ export default function DashboardPage() {
   const [drill, setDrill] = useState<DrillState | null>(null);
   const [duesDrill, setDuesDrill] = useState<"total" | "today" | "balance" | null>(null);
 
-  const monthStart = today ? `${today.slice(0, 7)}-01` : "";
-  const yearStart = today ? getFinancialYearStart(today) : "";
+  const monthStart = saleDate ? `${saleDate.slice(0, 7)}-01` : "";
+  const yearStart = saleDate ? getFinancialYearStart(saleDate) : "";
 
   useEffect(() => {
     async function loadDashboard() {
@@ -170,6 +171,20 @@ export default function DashboardPage() {
         ].join("-");
 
         setToday(currentDate);
+
+        const yesterday = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate() - 1
+        );
+
+        const previousDate = [
+          yesterday.getFullYear(),
+          String(yesterday.getMonth() + 1).padStart(2, "0"),
+          String(yesterday.getDate()).padStart(2, "0"),
+        ].join("-");
+
+        setSaleDate(previousDate);
 
         const {
           data: { user },
@@ -479,8 +494,8 @@ export default function DashboardPage() {
     setDrill({
       level: "departments",
       title: "Today Sale - Department Wise",
-      from: today,
-      to: today,
+      from: saleDate,
+      to: saleDate
     });
   }
 
@@ -489,7 +504,7 @@ export default function DashboardPage() {
       level: "dates",
       title: "PTD Sale - Date Wise",
       from: monthStart,
-      to: today,
+      to: saleDate
     });
   }
 
@@ -498,7 +513,7 @@ export default function DashboardPage() {
       level: "months",
       title: "YTD Sale - Month Wise",
       from: yearStart,
-      to: today,
+      to: saleDate
     });
   }
 
@@ -711,23 +726,23 @@ export default function DashboardPage() {
   const summaryCards = [
     {
       title: "Today Sale",
-      total: getPeriodTotal(today, today),
-      from: today,
-      to: today,
+      total: getPeriodTotal(saleDate, saleDate),
+      from: saleDate,
+      to: saleDate,
       click: openToday,
     },
     {
       title: "PTD Sale",
-      total: getPeriodTotal(monthStart, today),
+      total: getPeriodTotal(monthStart, saleDate),
       from: monthStart,
-      to: today,
+      to: saleDate,
       click: openPTD,
     },
     {
       title: "YTD Sale",
-      total: getPeriodTotal(yearStart, today),
+      total: getPeriodTotal(yearStart, saleDate),
       from: yearStart,
-      to: today,
+      to: saleDate,
       click: openYTD,
     },
   ];
@@ -1341,6 +1356,8 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+
 
 
 
