@@ -43,6 +43,8 @@ type DuesBill = {
   originalDues: number;
 };
 
+type RoomFoodBill = { sale_date: string; amount: number };
+
 type ModeKey =
   | "cash"
   | "card"
@@ -50,7 +52,8 @@ type ModeKey =
   | "neft"
   | "dues"
   | "nc"
-  | "room_post";
+  | "room_post"
+  | "room_food_bill";
 
 type Department = {
   label: string;
@@ -83,10 +86,11 @@ const DASHBOARD_MODES: { key: ModeKey; label: string }[] = [
   { key: "neft", label: "NEFT" },
   { key: "dues", label: "Dues" },
   { key: "nc", label: "NC" },
+  { key: "room_food_bill", label: "Room Food Bill" },
 ];
 
 const DEPARTMENT_MODES: { key: ModeKey; label: string }[] = [
-  ...DASHBOARD_MODES,
+  ...DASHBOARD_MODES.filter((mode) => mode.key !== "room_food_bill"),
   { key: "room_post", label: "Room Post" },
 ];
 
@@ -143,6 +147,7 @@ export default function DashboardPage() {
   const [duesReceived, setDuesReceived] = useState<any[]>([]);
   const [duesBills, setDuesBills] = useState<DuesBill[]>([]);
   const [roomPostDetails, setRoomPostDetails] = useState<RoomPostDetail[]>([]);
+  const [roomFoodBills, setRoomFoodBills] = useState<RoomFoodBill[]>([]);
 
   const [dataLoading, setDataLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
@@ -236,6 +241,7 @@ export default function DashboardPage() {
         banquetResult,
         paymentResult,
         roomPostResult,
+        roomFoodResult,
         receivedResult,
         allRoomResult,
         allRestaurantResult,
@@ -267,6 +273,12 @@ export default function DashboardPage() {
           .from("restaurant_room_posts")
           .select("restaurant_sale_id, room_bill_no, room_no, amount"),
         supabase
+          .from("room_food_bills")
+          .select("sale_date, amount")
+          .eq("settled", false)
+          .gte("sale_date", fyStart)
+          .lte("sale_date", currentDate),
+        supabase
           .from("dues_received")
           .select("sale_category, sale_id, received_date, amount, payment_mode, guest_name"),
         supabase.from("room_sales").select("*"),
@@ -280,6 +292,7 @@ export default function DashboardPage() {
         banquetResult.error ||
         paymentResult.error ||
         roomPostResult.error ||
+        roomFoodResult.error ||
         receivedResult.error ||
         allRoomResult.error ||
         allRestaurantResult.error ||
@@ -384,6 +397,7 @@ export default function DashboardPage() {
       setPayments((paymentResult.data || []) as Payment[]);
       setDuesReceived(receivedResult.data || []);
       setRoomPostDetails((roomPostResult.data || []) as RoomPostDetail[]);
+      setRoomFoodBills((roomFoodResult.data || []) as RoomFoodBill[]);
       setDataLoading(false);
     }
 
@@ -409,6 +423,14 @@ export default function DashboardPage() {
   }
 
   function getModeTotal(from: string, to: string, mode: ModeKey) {
+    if (mode === "room_food_bill") {
+      return roomFoodBills
+        .filter(
+          (bill) => bill.sale_date >= from && bill.sale_date <= to
+        )
+        .reduce((sum, bill) => sum + Number(bill.amount || 0), 0);
+    }
+
     const periodSales = getPeriodSales(from, to);
     const ids = new Set(periodSales.map((sale) => sale.id));
 
@@ -1319,6 +1341,9 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+
+
 
 
 

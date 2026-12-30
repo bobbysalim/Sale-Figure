@@ -50,6 +50,7 @@ export default function RestaurantSalePage() {
   const [saleDate, setSaleDate] = useState("");
   const [billNo, setBillNo] = useState("1");
   const [outlet, setOutlet] = useState("Zaika");
+  const [serviceRoomNo, setServiceRoomNo] = useState("");
 
   const [billAmount, setBillAmount] = useState("");
   const [cash, setCash] = useState("");
@@ -88,14 +89,16 @@ export default function RestaurantSalePage() {
 
   const paymentTotal = useMemo(
     () =>
-      number(cash) +
-      number(card) +
-      number(upi) +
-      number(neft) +
-      number(dues) +
-      number(roomPost) +
-      number(nc),
-    [cash, card, upi, neft, dues, roomPost, nc]
+      outlet === "Room Service"
+        ? totalSaleAmount
+        : number(cash) +
+          number(card) +
+          number(upi) +
+          number(neft) +
+          number(dues) +
+          number(roomPost) +
+          number(nc),
+    [outlet, totalSaleAmount, cash, card, upi, neft, dues, roomPost, nc]
   );
 
   const balance = totalSaleAmount - paymentTotal;
@@ -192,6 +195,11 @@ export default function RestaurantSalePage() {
       return;
     }
 
+    if (outlet === "Room Service" && !serviceRoomNo.trim()) {
+      setMessage("Room Service ke liye Room Number enter kijiye.");
+      return;
+    }
+
     if (number(roomPost) < 0 || number(nc) < 0) {
       setMessage("Amount negative nahi ho sakta.");
       return;
@@ -233,6 +241,7 @@ export default function RestaurantSalePage() {
           bill_no: billNo.trim(),
           sale_date: saleDate,
           outlet,
+          room_no: outlet === "Room Service" ? serviceRoomNo.trim() : null,
           bill_amount: number(billAmount),
           gst: Number(gst.toFixed(2)),
           total_sale_amount: Number(totalSaleAmount.toFixed(2)),
@@ -246,6 +255,24 @@ export default function RestaurantSalePage() {
 
       if (saleError) throw saleError;
 
+      const pendingFoodRows: {
+        source_type: "room_service" | "room_post";
+        source_id: string;
+        sale_date: string;
+        room_no: string;
+        amount: number;
+      }[] = [];
+
+      if (outlet === "Room Service") {
+        pendingFoodRows.push({
+          source_type: "room_service",
+          source_id: sale.id,
+          sale_date: saleDate,
+          room_no: serviceRoomNo.trim(),
+          amount: Number(totalSaleAmount.toFixed(2)),
+        });
+      }
+
       if (roomPosts.length > 0) {
         const roomPostRows = roomPosts.map((item) => ({
           restaurant_sale_id: sale.id,
@@ -254,9 +281,10 @@ export default function RestaurantSalePage() {
           amount: number(item.amount),
         }));
 
-        const { error } = await supabase
+        const { data: savedRoomPosts, error } = await supabase
           .from("restaurant_room_posts")
-          .insert(roomPostRows);
+          .insert(roomPostRows)
+          .select("id, room_no, amount");
 
         if (error) {
           throw new Error(
@@ -264,16 +292,39 @@ export default function RestaurantSalePage() {
               error.message
           );
         }
+
+        (savedRoomPosts || []).forEach((item) => {
+          pendingFoodRows.push({
+            source_type: "room_post",
+            source_id: item.id,
+            sale_date: saleDate,
+            room_no: item.room_no,
+            amount: Number(item.amount),
+          });
+        });
       }
 
-      const paymentRows = [
+      if (pendingFoodRows.length > 0) {
+        const { error } = await supabase
+          .from("room_food_bills")
+          .insert(pendingFoodRows);
+
+        if (error) {
+          throw new Error(
+            "Restaurant Sale save ho gayi, lekin Room Food Bill pending entry save nahi hui: " +
+              error.message
+          );
+        }
+      }
+
+      const paymentRows = (outlet === "Room Service" ? [] : [
         { payment_mode: "cash", amount: number(cash) },
         { payment_mode: "card", amount: number(card) },
         { payment_mode: "upi", amount: number(upi) },
         { payment_mode: "neft", amount: number(neft) },
         { payment_mode: "dues", amount: number(dues) },
         { payment_mode: "nc", amount: number(nc) },
-      ]
+      ])
         .filter((item) => item.amount > 0)
         .map((item) => ({
           sale_category: "restaurant",
@@ -394,6 +445,18 @@ export default function RestaurantSalePage() {
                 </select>
               </div>
 
+              {outlet === "Room Service" && (
+                <div>
+                  <label className={labelClass}>Room Number</label>
+                  <input
+                    value={serviceRoomNo}
+                    onChange={(e) => setServiceRoomNo(e.target.value)}
+                    className={inputClass}
+                    placeholder="Enter Room Number"
+                  />
+                </div>
+              )}
+
             </div>
           </section>
 
@@ -445,32 +508,38 @@ export default function RestaurantSalePage() {
               Payment Details
             </h2>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {outlet === "Room Service" ? (
+              <div className="rounded-lg bg-amber-50 p-4 text-sm font-semibold text-amber-800">
+                Ye amount Room Food Bill mein pending rahega. Room Checkout ke samay actual payment mode mein settle hoga.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
 
-              {[
-                { label: "Cash (Rs.)", value: cash, setter: setCash },
-                { label: "Card (Rs.)", value: card, setter: setCard },
-                { label: "UPI (Rs.)", value: upi, setter: setUpi },
-                { label: "NEFT (Rs.)", value: neft, setter: setNeft },
-                { label: "Dues (Rs.)", value: dues, setter: setDues },
-                { label: "Room Post (Rs.)", value: roomPost, setter: setRoomPost },
-                { label: "NC (Rs.)", value: nc, setter: setNc },
-              ].map((item) => (
-                <div key={item.label}>
-                  <label className={labelClass}>{item.label}</label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={item.value}
-                    onChange={(e) => item.setter(e.target.value)}
-                    className={inputClass}
-                    placeholder="0.00"
-                  />
-                </div>
-              ))}
+                {[
+                  { label: "Cash (Rs.)", value: cash, setter: setCash },
+                  { label: "Card (Rs.)", value: card, setter: setCard },
+                  { label: "UPI (Rs.)", value: upi, setter: setUpi },
+                  { label: "NEFT (Rs.)", value: neft, setter: setNeft },
+                  { label: "Dues (Rs.)", value: dues, setter: setDues },
+                  { label: "Room Post (Rs.)", value: roomPost, setter: setRoomPost },
+                  { label: "NC (Rs.)", value: nc, setter: setNc },
+                ].map((item) => (
+                  <div key={item.label}>
+                    <label className={labelClass}>{item.label}</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={item.value}
+                      onChange={(e) => item.setter(e.target.value)}
+                      className={inputClass}
+                      placeholder="0.00"
+                    />
+                  </div>
+                ))}
 
-            </div>
+              </div>
+            )}
 
             {/* ROOM POST SUBFORM */}
             {number(roomPost) > 0 && (
@@ -642,6 +711,15 @@ export default function RestaurantSalePage() {
     </main>
   );
 }
+
+
+
+
+
+
+
+
+
 
 
 

@@ -185,18 +185,20 @@ export default function RoomSalePage() {
       return;
     }
 
+    if (
+      Number(roomRent || 0) > 0 &&
+      (!noOfDays.trim() ||
+        !Number.isInteger(Number(noOfDays)) ||
+        Number(noOfDays) < 1)
+    ) {
+      setErrorMessage("Room Rent enter karne par No. Of Days minimum 1 hona chahiye.");
+      return;
+    }
     if (!billNo.trim() || !roomNo.trim() || !saleDate) {
       setErrorMessage("Date, Bill Number and Room Number are required.");
       return;
     }
 
-    if (
-      !Number.isInteger(Number(noOfDays)) ||
-      Number(noOfDays) < 1
-    ) {
-      setErrorMessage("Number of days must be at least 1.");
-      return;
-    }
 
     if (
       paymentModes.some(
@@ -241,52 +243,40 @@ export default function RoomSalePage() {
         throw new Error("You do not have permission to create entries.");
       }
 
-      const { data: sale, error: saleError } = await supabase
-        .from("room_sales")
-        .insert({
-          bill_no: billNo.trim(),
-          sale_date: saleDate,
-          guest_name: null,
-          company_name: companyName.trim() || null,
-          room_no: roomNo.trim(),
-          room_rent: money(Number(roomRent || 0)),
-          no_of_days: Number(noOfDays),
-          total_rent: rent,
-          food_amt: food,
-          laundry_amt: laundry,
-          gst,
-          total_bill: totalBill,
-          created_by: user.id,
-        })
-        .select("id")
-        .single();
+      const paymentRows = paymentModes
+        .filter((mode) => Number(payments[mode] || 0) > 0)
+        .map((mode) => ({
+          payment_mode: mode,
+          amount: money(Number(payments[mode])),
+        }));
+
+      const { data: saleId, error: saleError } = await supabase.rpc(
+        "save_room_sale_with_food_settlement",
+        {
+          p_sale: {
+            bill_no: billNo.trim(),
+            sale_date: saleDate,
+            company_name: companyName.trim() || null,
+            room_no: roomNo.trim(),
+            room_rent: money(Number(roomRent || 0)),
+            no_of_days: Number(noOfDays || 0),
+            total_rent: rent,
+            food_amt: food,
+            laundry_amt: laundry,
+            gst,
+            total_bill: totalBill,
+          },
+          p_payments: paymentRows,
+        }
+      );
 
       if (saleError) {
         throw new Error(saleError.message);
       }
 
-      const paymentRows = paymentModes
-        .filter((mode) => Number(payments[mode] || 0) > 0)
-        .map((mode) => ({
-          sale_category: "room",
-          sale_id: sale.id,
-          payment_mode: mode,
-          amount: money(Number(payments[mode])),
-        }));
-
-      if (paymentRows.length > 0) {
-        const { error: paymentError } = await supabase
-          .from("sale_payments")
-          .insert(paymentRows);
-
-        if (paymentError) {
-          throw new Error(
-            "Sale saved, but payment saving failed: " +
-            paymentError.message
-          );
-        }
+      if (!saleId) {
+        throw new Error("Room Sale save nahi ho saki.");
       }
-
       // Next Bill Number automatically generate hoga.
       const nextNumber = incrementBillNo(billNo.trim());
 
@@ -417,8 +407,7 @@ export default function RoomSalePage() {
                 type="number"
                 min="1"
                 step="1"
-                required
-                value={noOfDays}
+                required={Number(roomRent || 0) > 0}                value={noOfDays}
                 onChange={(e) => setNoOfDays(e.target.value)}
                 className={inputClass}
               />
@@ -569,3 +558,6 @@ export default function RoomSalePage() {
     </main>
   );
 }
+
+
+
