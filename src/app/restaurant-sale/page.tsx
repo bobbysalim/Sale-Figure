@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -40,14 +40,11 @@ export default function RestaurantSalePage() {
 
   const number = (value: string) => Number(value || 0);
 
-  const gst = useMemo(
-    () => number(billAmount) * 0.05,
-    [billAmount]
-  );
+  const gst = 0;
 
   const totalSaleAmount = useMemo(
-    () => number(billAmount) + gst,
-    [billAmount, gst]
+    () => number(billAmount),
+    [billAmount]
   );
 
   const roomPostTotal = useMemo(
@@ -415,16 +412,15 @@ setPageLoading(false);
             </div>
           </section>
 
-          {/* BILL AMOUNT */}
+                    {/* TOTAL SALE AMOUNT */}
           <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="mb-4 border-b pb-3 text-lg font-bold text-gray-800">
               Bill Calculation
             </h2>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-
+            <div className="grid grid-cols-1 gap-4">
               <div>
-                <label className={labelClass}>Bill Amount (Rs.)</label>
+                <label className={labelClass}>Total Sale Amount (Rs.)</label>
                 <input
                   type="number"
                   min="0"
@@ -432,30 +428,12 @@ setPageLoading(false);
                   value={billAmount}
                   onChange={(e) => setBillAmount(e.target.value)}
                   className={inputClass}
-                  placeholder="Enter Bill Amount"
+                  placeholder="Enter Total Sale Amount"
                 />
               </div>
-
-              <div>
-                <label className={labelClass}>GST 5% (Rs.)</label>
-                <input
-                  value={money(gst)}
-                  readOnly
-                  className={`${inputClass} bg-gray-100`}
-                />
-              </div>
-
-              <div>
-                <label className={labelClass}>Total Sale Amount (Rs.)</label>
-                <input
-                  value={money(totalSaleAmount)}
-                  readOnly
-                  className={`${inputClass} bg-red-50 font-bold text-red-700`}
-                />
-              </div>
-
             </div>
           </section>
+
 
           {/* PAYMENT DETAILS */}
           <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
